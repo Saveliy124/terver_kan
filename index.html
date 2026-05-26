@@ -3,82 +3,127 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ТВиМС — вариант 14</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>ТВиМС — задача 2.1, вариант 14</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="hero">
-    <div>
-      <p class="badge">Типовой расчёт · Математическая статистика</p>
-      <h1>Вариант 14: группированная выборка и критерий Пирсона</h1>
-      <p>Интерактивный расчёт: гистограмма относительных частот, эмпирическая функция распределения, числовые характеристики, доверительный интервал и проверка гипотезы о нормальном распределении по χ².</p>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Теория вероятностей и математическая статистика</p>
+        <h1>Задача 2.1 — вариант 14</h1>
+        <p class="lead">Интерактивное решение типового расчёта: гистограмма относительных частот, эмпирическая функция распределения, выборочные характеристики, доверительный интервал и критерий Пирсона χ².</p>
+        <div class="hero-actions">
+          <a href="#calculator" class="btn primary">Перейти к расчёту</a>
+          <a href="#task" class="btn ghost">Условие варианта</a>
+        </div>
+      </div>
+      <div class="summary-card">
+        <span>Рабочий режим ТЗ</span>
+        <strong>n = 100</strong>
+        <small>10 интервалов, диапазон можно менять</small>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="card">
-      <h2>Исходные данные варианта 14</h2>
-      <p class="muted">Из типового расчёта: интервалы и частоты для варианта 14. Для требований сайта подготовлена также расширенная выборка n = 100 с 10 интервалами. Данные можно менять вручную.</p>
-      <div class="grid2">
-        <div>
-          <label>Режим данных</label>
-          <select id="preset">
-            <option value="expanded" selected>Вариант 14, n = 100, 10 интервалов</option>
-            <option value="original">Вариант 14 из файла, n = 60, 5 интервалов</option>
-            <option value="custom">Пользовательские значения</option>
-          </select>
-        </div>
-        <div>
-          <label>Уровень значимости α</label>
-          <select id="alpha">
-            <option value="0.1">0.10</option>
-            <option value="0.05" selected>0.05</option>
-            <option value="0.01">0.01</option>
-          </select>
-        </div>
+  <main class="wrap">
+    <section id="task" class="card">
+      <h2>Условие из задания 2.1</h2>
+      <p>Рассчитать и построить гистограмму относительных частот по сгруппированным данным, найти эмпирическую функцию распределения, выборочную среднюю, несмещённую выборочную дисперсию, моду, медиану и доверительный интервал для неизвестного математического ожидания при γ = 0.95 в предположении нормального распределения.</p>
+      <h3>Вариант 14</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>i</th><th>Интервал (xᵢ; xᵢ₊₁]</th><th>nᵢ</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>(-4; 0]</td><td>3</td></tr>
+            <tr><td>2</td><td>(0; 4]</td><td>16</td></tr>
+            <tr><td>3</td><td>(4; 8]</td><td>26</td></tr>
+            <tr><td>4</td><td>(8; 12]</td><td>14</td></tr>
+            <tr><td>5</td><td>(12; 16]</td><td>1</td></tr>
+          </tbody>
+        </table>
       </div>
-      <label>Выборка, через запятую или пробел</label>
-      <textarea id="dataInput" rows="6"></textarea>
-      <div class="grid3">
-        <div><label>Левая граница диапазона</label><input id="minRange" type="number" step="0.1" value="-4"></div>
-        <div><label>Правая граница диапазона</label><input id="maxRange" type="number" step="0.1" value="16"></div>
-        <div><label>Количество интервалов s</label><input id="bins" type="range" min="5" max="20" value="10"><b id="binsValue">10</b></div>
-      </div>
-      <button id="calculate">Пересчитать</button>
-      <p id="warnings" class="warning"></p>
     </section>
 
-    <section class="stats" id="summary"></section>
+    <section class="grid-2">
+      <div class="card accent">
+        <h2>Готовый расчёт по исходному варианту</h2>
+        <div class="formula-grid">
+          <div><span>n</span><b>60</b></div>
+          <div><span>x̄</span><b>5.600</b></div>
+          <div><span>S*²</span><b>12.312</b></div>
+          <div><span>S*</span><b>3.509</b></div>
+          <div><span>Mo</span><b>5.818</b></div>
+          <div><span>Me</span><b>5.692</b></div>
+        </div>
+        <p>Доверительный интервал для M(X) при γ = 0.95: <strong>(4.694; 6.506)</strong>.</p>
+      </div>
+      <div class="card">
+        <h2>Критерий Пирсона</h2>
+        <p>Добавлена проверка H₀: «случайная величина распределена нормально». Теоретические частоты считаются через нормальную функцию распределения с параметрами x̄ и S*, затем вычисляется χ²<sub>набл</sub> = Σ((mᵢ − mᵢ′)² / mᵢ′). Для нормального закона r = 2, поэтому k = s − 1 − 2.</p>
+      </div>
+    </section>
 
-    <section class="card">
-      <h2>Графики</h2>
+    <section id="calculator" class="card calculator">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Интерактивный сайт</p>
+          <h2>Расчёт, графики и проверка гипотезы</h2>
+        </div>
+        <div class="tabs">
+          <button id="loadTz" class="tab active">n=100, 10 интервалов</button>
+          <button id="loadOriginal" class="tab">Исходный вариант 14</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label>Левая граница диапазона
+          <input id="minX" type="number" step="0.1" value="-4" />
+        </label>
+        <label>Правая граница диапазона
+          <input id="maxX" type="number" step="0.1" value="16" />
+        </label>
+        <label>Число интервалов s
+          <input id="intervalCount" type="number" min="3" max="30" step="1" value="10" />
+        </label>
+        <label>Уровень значимости α
+          <input id="alpha" type="number" min="0.001" max="0.2" step="0.001" value="0.05" />
+        </label>
+        <button id="rebuild" class="btn primary">Пересчитать</button>
+      </div>
+
+      <details class="data-editor">
+        <summary>Редактировать выборку вручную</summary>
+        <p>Введите числа через пробел, запятую или перенос строки. После изменения нажмите «Пересчитать».</p>
+        <textarea id="rawData" rows="7"></textarea>
+      </details>
+
+      <div class="stats" id="stats"></div>
+
       <div class="charts">
-        <div><h3>Гистограмма относительных частот P*i / h</h3><canvas id="histChart" width="760" height="360"></canvas></div>
-        <div><h3>Эмпирическая функция распределения F*(x)</h3><canvas id="ecdfChart" width="760" height="360"></canvas></div>
+        <div class="chart-card">
+          <h3>Гистограмма относительных частот Pᵢ*/h</h3>
+          <canvas id="histogram" width="720" height="360"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Эмпирическая функция распределения F*(x)</h3>
+          <canvas id="ecdf" width="720" height="360"></canvas>
+        </div>
       </div>
-    </section>
 
-    <section class="card">
-      <h2>Таблица интервалов</h2>
-      <div class="tableWrap"><table id="freqTable"></table></div>
-    </section>
+      <div class="table-wrap">
+        <h3>Таблица расчёта</h3>
+        <table id="freqTable"></table>
+      </div>
 
-    <section class="card">
-      <h2>Критерий Пирсона χ² для нормального закона</h2>
-      <p>Проверяется H₀: случайная величина имеет нормальное распределение. Параметры нормального распределения оцениваются по выборке: x̄ и S*. Число степеней свободы k = s − 1 − r, где r = 2.</p>
-      <div id="pearson"></div>
-      <div class="tableWrap"><table id="pearsonTable"></table></div>
-    </section>
-
-    <section class="card theory">
-      <h2>Кратко о формулах</h2>
-      <p>Относительная высота столбца гистограммы: P*i / h = mi / (n · h).</p>
-      <p>Выборочная средняя: x̄ = Σxi / n. Несмещённая дисперсия: S*² = Σ(xi − x̄)² / (n − 1).</p>
-      <p>Для критерия Пирсона: m′i = n · (Φ((ai − x̄)/S*) − Φ((ai−1 − x̄)/S*)), χ²набл = Σ(mi − m′i)² / m′i. Краевые интервалы расширяются до бесконечности, чтобы сумма теоретических частот равнялась n.</p>
+      <div class="result-box" id="pearsonResult"></div>
     </section>
   </main>
 
-  <footer>Готовый HTML/CSS/JS проект для варианта 14. Все расчёты выполняются в браузере.</footer>
+  <footer>
+    <div class="wrap">Проект сделан как статический сайт: HTML + CSS + JavaScript. Можно размещать на GitHub Pages.</div>
+  </footer>
+
   <script src="script.js"></script>
 </body>
 </html>
